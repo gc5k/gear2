@@ -28,6 +28,10 @@ public:
 		NotDefined();
 		CheckForHelp();
 		CheckForVersion();
+		if (!results.count("bfile")) {
+			cerr << "error: required option --bfile is missing" << endl;
+			PrintHelp();
+		}
 	}
 
 	// Below is the interface to access the data, once ParseOptions has been run
